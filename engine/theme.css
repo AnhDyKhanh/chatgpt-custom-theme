@@ -1,0 +1,142 @@
+/* Only the app webview receives this stylesheet. All visual overrides are opt-in. */
+#gct-wall {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+}
+#gct-wall > * { width: 100%; height: 100%; object-fit: cover; }
+#gct-wall > :is(img,video) { filter: blur(var(--blur)); transform: scale(1.06); }
+#gct-wall::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / var(--shade)); }
+html[data-gct] { background: var(--gct-surface) !important; color-scheme: dark; }
+html[data-gct="light"] { color-scheme: light; }
+html[data-gct] body, html[data-gct] #root { background: transparent !important; }
+html[data-gct] #root {
+  color: var(--gct-text) !important;
+  --color-surface: var(--gct-surface);
+  --color-surface-secondary: var(--gct-glass);
+  --color-surface-tertiary: var(--gct-hover);
+  --color-surface-elevated: var(--gct-surface);
+  --color-text: var(--gct-text);
+  --color-text-primary: var(--gct-text);
+  --color-text-emphasis: var(--gct-text);
+  --color-text-secondary: var(--gct-muted);
+  --color-text-tertiary: var(--gct-muted);
+  --color-text-accent: var(--gct-accent);
+  --color-border: var(--gct-border);
+  --color-border-accent: var(--gct-accent);
+  --color-background-accent-solid: var(--gct-accent);
+  --color-background-user-message: var(--gct-hover);
+  --color-text-user-message: var(--gct-text);
+  --color-text-composer-primary: var(--gct-text);
+  --color-token-bg-primary: var(--gct-surface);
+  --color-token-bg-secondary: var(--gct-glass);
+  --color-token-bg-tertiary: var(--gct-hover);
+  --color-token-text-primary: var(--gct-text);
+  --color-token-text-secondary: var(--gct-muted);
+  --color-token-border-default: var(--gct-border);
+  --color-token-text-link: var(--gct-accent);
+  --color-token-side-bar-background: var(--gct-glass);
+  --main-surface-primary: var(--gct-surface);
+  --main-surface-secondary: var(--gct-glass);
+  --sidebar-surface-primary: var(--gct-glass);
+  --text-primary: var(--gct-text);
+  --text-secondary: var(--gct-muted);
+  --border-light: var(--gct-border);
+  --vscode-foreground: var(--gct-text);
+  --vscode-editor-background: var(--gct-surface);
+  --vscode-sideBar-background: var(--gct-glass);
+  --vscode-descriptionForeground: var(--gct-muted);
+  --vscode-focusBorder: var(--gct-accent);
+}
+html[data-gct] #root > .shell-debug-panel-margins,
+html[data-gct] #root [class^="backing-"].pointer-events-none::before,
+html[data-gct] #root main,
+html[data-gct] #root [class~="electron:bg-surface"]:has([class~="group/settings"]) {
+  background: transparent !important;
+}
+html[data-gct] #root :is(aside,#sidebar,[data-testid="sidebar"],[data-testid="desktop-sidebar"],[data-sidebar="sidebar"],main > header,#page-header,form:has([contenteditable="true"]),[class~="group/settings"]) {
+  background: var(--gct-glass) !important; color: var(--gct-text) !important;
+  border-color: var(--gct-border) !important;
+  backdrop-filter: blur(12px) saturate(125%);
+}
+html[data-gct] #root [class~="group/settings"] {
+  padding: 20px 24px; border: 1px solid var(--gct-border); border-radius: 16px;
+}
+html[data-gct] #root :is(aside,nav) :is(button,a):hover { background-color: var(--gct-hover) !important; }
+html[data-gct] #root :is(main,aside,nav) a[href]:not([role="button"]):not(nav a) { color: var(--gct-accent); }
+html[data-gct] #root [data-message-author-role="user"] .user-message-bubble-color {
+  background: var(--gct-hover) !important; color: var(--gct-text) !important;
+}
+html[data-gct] #root :is([role="dialog"],[role="menu"]) {
+  background-color: var(--gct-surface) !important; color: var(--gct-text);
+}
+
+/* Native Settings proportions, typography and compact controls. */
+.gct-entry, .gct-dialog {
+  --line: color-mix(in srgb,currentColor 12%,transparent);
+  --fill: color-mix(in srgb,currentColor 7%,transparent);
+  --hint: color-mix(in srgb,currentColor 66%,transparent);
+  font: inherit; font-size: 13px; line-height: 1.43; text-align: start; min-width: 0;
+}
+.gct-entry { grid-column: 1/-1; width: 100%; margin: 0; color: var(--color-text,inherit); }
+.gct-dialog {
+  position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+  width: min(560px,94vw); max-height: 85vh; overflow: auto;
+  padding: 8px 24px 16px; border: 1px solid var(--line); border-radius: 22px;
+  color: var(--gct-text, CanvasText); background: var(--gct-surface, Canvas);
+  box-shadow: 0 18px 65px #0003;
+}
+.gct-dialog::backdrop { background: rgb(0 0 0 / 38%); }
+:is(.gct-entry,.gct-dialog) :is(button,input,select) { font: inherit; color: inherit; cursor: pointer; margin: 0; }
+:is(.gct-entry,.gct-dialog) button { border: 0; background: none; padding: 0; }
+:is(.gct-entry,.gct-dialog) :focus-visible { outline: 2px solid var(--gct-accent,#0d9488); outline-offset: 3px; }
+.gct-entry .gct-open,.gct-heading,.gct-row {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; min-height: 44px; width: 100%; padding-block: 8px;
+}
+.gct-entry .gct-open { font-weight: 500; text-align: start; min-height: 48px; }
+.gct-heading { font-weight: 600; font-size: 18px; }
+.gct-heading .gct-close { width: 30px; height: 30px; border-radius: 50%; font-size: 22px; line-height: 1; }
+.gct-open::after { content: ""; width: 8px; height: 8px; border: solid var(--hint); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); margin-inline-end: 8px; }
+.gct-open[aria-expanded=true]::after { transform: rotate(45deg); }
+.gct-ui { container-type: inline-size; }
+.gct-row { border-top: 1px solid var(--line); }
+.gct-caption { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.gct-caption small { display: block; font-size: inherit; font-weight: 400; color: var(--hint); margin-top: 2px; }
+.gct-ui .gct-button { padding: 0 12px; height: 28px; border-radius: 999px; background: transparent; border: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+.gct-ui .gct-button:hover,.gct-heading .gct-close:hover { background: var(--fill); }
+.gct-ui select.gct-button { appearance: auto; padding-inline: 12px 6px; }
+.gct-ui select option { color: CanvasText; background: Canvas; }
+.gct-ui .gct-switch { width: 32px; height: 20px; border-radius: 30px; flex: none; background: #85858b; }
+.gct-switch::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: white; margin-left: 2px; box-shadow: 0 1px 3px #0003; }
+.gct-ui .gct-switch[aria-checked=true] { background: var(--gct-accent); }
+.gct-switch[aria-checked=true]::before { transform: translateX(12px); }
+.gct-choices { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); width: min(65%,270px); gap: 15px; padding: 3px 2px; }
+.gct-ui .gct-choice { font-size: 12px; font-weight: 400; text-align: center; }
+.gct-swatch { display: grid; grid-template-columns: 27% 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: 56px; border: 1px solid #8884; padding: 8px; box-sizing: border-box; border-radius: 9px; margin-bottom: 5px; }
+.gct-choice[data-control=custom] .gct-swatch { background: linear-gradient(130deg,var(--gct-accent),#19253e); }
+.gct-swatch i { background: currentColor; opacity: .24; border-radius: 4px; }
+.gct-swatch i:first-child { grid-row: span 2; opacity: .12; }
+.gct-swatch i:nth-child(2) { width: 62%; height: 5px; align-self: center; }
+.gct-swatch i:last-child { align-self: end; height: 14px; border-radius: 9px; }
+.gct-choice[aria-pressed=true] .gct-swatch { outline: 2px solid var(--gct-accent); outline-offset: 2px; }
+.gct-range,.gct-files { display: flex; align-items: center; gap: 10px; flex: none; }
+.gct-range input { width: clamp(80px,29cqw,158px); accent-color: var(--gct-accent); }
+.gct-range output { width: 43px; text-align: end; color: var(--hint); font-variant-numeric: tabular-nums; font-size: 13px; }
+.gct-picker { display: flex; align-items: center; gap: 8px; height: 28px; min-width: 96px; padding: 0 10px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; cursor: pointer; }
+.gct-color::-webkit-color-swatch-wrapper { padding: 0; }
+.gct-color { width: 15px; height: 15px; border: 0; background: none; padding: 0; }
+.gct-color::-webkit-color-swatch { border: 1px solid var(--line); border-radius: 8px; }
+.gct-preview > * { object-fit: cover; width: 46px; height: 32px; border-radius: 7px; }
+.gct-link,.gct-alert { font-size: 13px; }
+.gct-row .gct-link { color: var(--hint); }
+.gct-row .gct-link:hover { text-decoration: underline; }
+.gct-row .gct-button,.gct-picker { box-sizing: border-box; }
+.gct-row .gct-range input { height: 16px; }
+.gct-row .gct-range input::-webkit-slider-runnable-track { height: 4px; border-radius: 8px; background: var(--line); }
+.gct-row .gct-range input::-webkit-slider-thumb { margin-top: -6px; }
+.gct-alert:not(:empty) { padding-block: 10px; color: #d97732; }
+@container (max-width: 375px) {
+  .gct-row:has(.gct-files,.gct-range) { flex-wrap: wrap; gap: 6px; }
+  .gct-range { width: 100%; }
+  .gct-range input { flex: 1; }
+  .gct-choices { gap: 8px; }
+}

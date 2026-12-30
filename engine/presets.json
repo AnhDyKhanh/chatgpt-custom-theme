@@ -1,0 +1,16 @@
+{
+  "Midnight Obsidian": {
+    "primary": "#a78bfa",
+    "secondary": "#38bdf8",
+    "pureBg": "radial-gradient(circle at 75% 25%, rgba(167, 139, 250, 0.22) 0%, transparent 55%), radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.16) 0%, transparent 50%), linear-gradient(160deg, #0b0f19 0%, #070910 100%)",
+    "textColor": "#f8fafc",
+    "overlayRgb": "8, 10, 18"
+  },
+  "Porcelain Daylight": {
+    "primary": "#2563eb",
+    "secondary": "#0891b2",
+    "pureBg": "radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 52%), radial-gradient(circle at 18% 82%, rgba(37, 99, 235, 0.14) 0%, transparent 50%), linear-gradient(160deg, #f8fafc 0%, #eef4fb 52%, #e6f0fa 100%)",
+    "textColor": "#0f172a",
+    "overlayRgb": "244, 248, 253"
+  }
+}
